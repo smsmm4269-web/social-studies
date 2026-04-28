@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلسلة الرواد | مستر محمد إسماعيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#050d1f;--blue:#0f2460;--azure:#1a3a8f;--royal:#2952c4;
+  --gold:#f5a623;--gold2:#ffd166;--amber:#ff8c00;
+  --emerald:#00c896;--rose:#ff4d6d;--violet:#7c3aed;
+  --text:#e8eeff;--muted:#8899cc;--border:rgba(255,255,255,0.08);
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);direction:rtl;position:relative}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle linear infinite}
+@keyframes twinkle{0%,100%{opacity:0.1;transform:scale(1)}50%{opacity:0.8;transform:scale(1.5)}}
+
+/* GLOW ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:drift ease-in-out infinite}
+.orb1{width:500px;height:500px;background:rgba(41,82,196,0.25);top:-100px;right:-100px;animation-duration:12s}
+.orb2{width:400px;height:400px;background:rgba(245,166,35,0.1);bottom:-50px;left:-50px;animation-duration:15s}
+.orb3{width:300px;height:300px;background:rgba(0,200,150,0.08);top:50%;left:50%;animation-duration:10s}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,15px)}}
+
+/* ========== SCREENS ========== */
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(0.95)}
+
+/* ========== LANDING ========== */
+#landing{flex-direction:column;overflow-y:auto;align-items:stretch}
+
+.top-bar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,13,31,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:16px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:14px}
+.brand-seal{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:0 0 30px rgba(245,166,35,0.5);
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(245,166,35,0.5)}50%{box-shadow:0 0 60px rgba(245,166,35,0.8),0 0 100px rgba(245,166,35,0.3)}}
+.brand-text h1{font-size:18px;font-weight:900;color:#fff;line-height:1.1}
+.brand-text p{font-size:11px;color:var(--muted)}
+
+.admin-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:10px 18px;
+  color:var(--muted);font-family:'Cairo',sans-serif;
+  font-size:13px;cursor:pointer;transition:all 0.3s;
+}
+.admin-btn:hover{background:rgba(245,166,35,0.12);border-color:rgba(245,166,35,0.4);color:var(--gold)}
+.admin-btn span{font-size:16px}
+
+.hero{
+  text-align:center;padding:24px 20px 30px;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(245,166,35,0.12);
+  border:1px solid rgba(245,166,35,0.3);
+  border-radius:50px;padding:6px 18px;
+  font-size:12px;color:var(--gold);margin-bottom:24px;
+  animation:fadeUp 0.8s ease both;
+}
+.hero h2{
+  font-size:clamp(28px,5vw,52px);
+  font-weight:900;color:#fff;
+  line-height:1.15;margin-bottom:16px;
+  animation:fadeUp 0.8s ease 0.1s both;
+}
+.hero h2 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{font-size:16px;color:var(--muted);animation:fadeUp 0.8s ease 0.2s both;margin-bottom:8px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* GRADE GRID */
+.grades-section{padding:0 32px 80px;position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.section-label{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;
+}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.grades-group{margin-bottom:40px}
+.group-title{
+  font-size:14px;font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+
+.grade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+
+.grade-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px;padding:24px 16px;
+  text-align:center;cursor:pointer;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+  animation:fadeUp 0.6s ease both;
+}
+.grade-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 100%);
+  opacity:0;transition:opacity 0.3s;
+}
+.grade-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  border-color:rgba(245,166,35,0.4);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 30px rgba(245,166,35,0.1);
+}
+.grade-card:hover::before{opacity:1}
+
+.grade-card .g-icon{font-size:38px;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+.grade-card .g-name{color:#fff;font-size:15px;font-weight:700;margin-bottom:8px}
+.grade-card .g-level{
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  padding:3px 10px;border-radius:20px;
+}
+.primary-badge{background:rgba(0,200,150,0.15);color:#00c896;border:1px solid rgba(0,200,150,0.3)}
+.middle-badge{background:rgba(41,82,196,0.2);color:#7aa4ff;border:1px solid rgba(41,82,196,0.4)}
+
+.note-indicator{
+  position:absolute;top:10px;left:10px;
+  width:22px;height:22px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#1a1a1a;
+  box-shadow:0 0 12px rgba(245,166,35,0.6);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(245,166,35,0.6)}50%{box-shadow:0 0 24px rgba(245,166,35,0.9)}}
+
+.no-note{
+  position:absolute;top:10px;left:10px;
+  background:rgba(255,255,255,0.05);border-radius:50%;
+  width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--muted);
+}
+
+/* ========== STUDENT VIEW ========== */
+#studentView{flex-direction:column;overflow-y:auto;align-items:stretch;background:var(--navy)}
+
+.sv-header{
+  background:rgba(5,13,31,0.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:20px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.sv-grade-pill{
+  display:flex;align-items:center;gap:12px;
+}
+.sv-grade-pill .g-dot{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.sv-grade-pill .g-dot.primary{background:rgba(0,200,150,0.15)}
+.sv-grade-pill .g-dot.middle{background:rgba(41,82,196,0.2)}
+.sv-title{color:#fff;font-size:17px;font-weight:900}
+.sv-sub{color:var(--muted);font-size:12px}
+
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  border-radius:10px;padding:8px 16px;color:var(--muted);
+  font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;transition:all 0.3s;
+}
+.back-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
+
+.notes-container{padding:40px 32px;max-width:900px;margin:0 auto;width:100%}
+.notes-empty{
+  text-align:center;padding:100px 20px;
+  color:var(--muted);
+}
+.notes-empty .big-icon{font-size:80px;margin-bottom:20px;opacity:0.4}
+.notes-empty h3{font-size:22px;color:#fff;margin-bottom:8px}
+
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+
+.note-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;overflow:hidden;
+  transition:all 0.3s;cursor:pointer;
+  animation:fadeUp 0.5s ease both;
+}
+.note-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(245,166,35,0.3);
+  box-shadow:0 16px 48px rgba(0,0,0,0.4);
+}
+.note-thumb{
+  height:120px;
+  background:linear-gradient(135deg,var(--blue),var(--azure));
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;overflow:hidden;
+}
+.note-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.4));
+}
+.note-body{padding:16px}
+.note-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+.note-desc{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+.note-meta{display:flex;align-items:center;justify-content:space-between}
+.note-date{font-size:11px;color:var(--muted)}
+.download-btn{
+  display:flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border:none;border-radius:10px;padding:8px 14px;
+  color:#1a1a1a;font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;
+}
+.download-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(245,166,35,0.4)}
+
+/* ========== ADMIN DASHBOARD ========== */
+#adminPanel{flex-direction:row;align-items:stretch;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;min-width:260px;
+  background:linear-gradient(180deg,#080f22 0%,#0a1628 100%);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  animation:slideRight 0.5s ease;
+}
+@keyframes slideRight{from{transform:translateX(260px)}to{transform:translateX(0)}}
+
+.sb-header{
+  padding:24px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sb-logo{display:flex;align-items:center;gap:12px}
+.sb-logo .sl-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 0 20px rgba(245,166,35,0.4);
+}
+.sb-logo h2{font-size:14px;font-weight:900;color:#fff;line-height:1.2}
+.sb-logo p{font-size:10px;color:var(--muted)}
+
+.sb-teacher{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+.teacher-pill{
+  background:rgba(245,166,35,0.08);
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:12px;padding:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.t-avatar{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;color:#1a1a1a;flex-shrink:0;
+}
+.t-name{font-size:13px;font-weight:700;color:#fff}
+.t-phone{font-size:11px;color:var(--muted)}
+
+.sb-nav{padding:12px;flex:1}
+.nav-section-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.5px;padding:8px 8px 4px;text-transform:uppercase}
+
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:12px;
+  cursor:pointer;transition:all 0.2s;margin-bottom:2px;
+  color:var(--muted);font-size:13px;font-weight:600;
+}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#fff}
+.nav-item.active{background:rgba(245,166,35,0.12);color:var(--gold);border:1px solid rgba(245,166,35,0.2)}
+.nav-item .ni-icon{font-size:18px;width:20px;text-align:center}
+
+.sb-footer{
+  padding:16px 20px;border-top:1px solid var(--border);
+}
+.logout-btn{
+  width:100%;padding:10px;
+  background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.2);
+  border-radius:10px;color:#ff4d6d;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;transition:all 0.3s;
+}
+.logout-btn:hover{background:rgba(255,77,109,0.2)}
+
+/* MAIN CONTENT */
+.main-content{flex:1;overflow-y:auto;background:rgba(255,255,255,0.02)}
+
+.content-header{
+  padding:28px 32px 0;
+  border-bottom:1px solid var(--border);
+  margin-bottom:28px;
+}
+.content-header h2{font-size:24px;font-weight:900;color:#fff;margin-bottom:4px}
+.content-header p{font-size:14px;color:var(--muted);padding-bottom:20px}
+
+.panel{display:none;padding:0 32px 40px;animation:fadeUp 0.4s ease}
+.panel.active{display:block}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:18px;padding:20px;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;
+  top:-20px;left:-20px;width:80px;height:80px;
+  border-radius:50%;opacity:0.15;
+}
+.stat-card.blue::before{background:var(--royal)}
+.stat-card.gold::before{background:var(--gold)}
+.stat-card.green::before{background:var(--emerald)}
+.stat-card.rose::before{background:var(--rose)}
+.stat-val{font-size:32px;font-weight:900;color:#fff;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:12px}
+.stat-icon{font-size:28px;position:absolute;top:16px;left:16px;opacity:0.5}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table thead tr{border-bottom:1px solid var(--border)}
+.data-table th{padding:12px 16px;color:var(--muted);font-weight:700;text-align:right;font-size:11px;letter-spacing:0.5px}
+.data-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text)}
+.data-table tbody tr:hover{background:rgba(255,255,255,0.03)}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:rgba(0,200,150,0.15);color:#00c896}
+.badge-red{background:rgba(255,77,109,0.15);color:#ff4d6d}
+.badge-gold{background:rgba(245,166,35,0.15);color:var(--gold)}
+.badge-blue{background:rgba(41,82,196,0.2);color:#7aa4ff}
+
+/* FORMS */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:12px;padding:12px 16px;
+  color:#fff;font-family:'Cairo',sans-serif;font-size:14px;
+  transition:all 0.3s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:rgba(245,166,35,0.5);
+  background:rgba(255,255,255,0.08);
+  box-shadow:0 0 0 3px rgba(245,166,35,0.1);
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+.form-group select option{background:#0a1628;color:#fff}
+
+.card-section{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:20px;padding:24px;margin-bottom:24px;
+}
+.card-section h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+
+.btn{
+  padding:12px 24px;border-radius:12px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.3s;border:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:#1a1a1a;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,166,35,0.4)}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1px solid var(--border)}
+.btn-secondary:hover{background:rgba(255,255,255,0.12)}
+.btn-danger{background:rgba(255,77,109,0.15);color:#ff4d6d;border:1px solid rgba(255,77,109,0.3)}
+.btn-danger:hover{background:rgba(255,77,109,0.25)}
+.btn-success{background:rgba(0,200,150,0.15);color:#00c896;border:1px solid rgba(0,200,150,0.3)}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:8px}
+
+/* ATTENDANCE */
+.att-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.att-card{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;
+}
+.att-avatar{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(41,82,196,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;color:#7aa4ff;flex-shrink:0;
+}
+.att-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.att-toggle{display:flex;gap:6px}
+.att-btn{
+  flex:1;padding:5px;border-radius:8px;border:1px solid;
+  font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;
+}
+.att-btn.present{background:rgba(0,200,150,0.1);border-color:rgba(0,200,150,0.3);color:#00c896}
+.att-btn.absent{background:rgba(255,77,109,0.1);border-color:rgba(255,77,109,0.3);color:#ff4d6d}
+.att-btn.selected-p{background:rgba(0,200,150,0.3);border-color:#00c896;color:#fff}
+.att-btn.selected-a{background:rgba(255,77,109,0.3);border-color:#ff4d6d;color:#fff}
+
+/* WHATSAPP */
+.wa-preview{
+  background:rgba(0,200,150,0.05);
+  border:1px solid rgba(0,200,150,0.2);
+  border-radius:16px;padding:20px;margin-top:16px;
+}
+.wa-preview .wa-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  font-size:14px;font-weight:700;color:#00c896;
+}
+.wa-bubble{
+  background:rgba(0,200,150,0.1);
+  border-radius:0 14px 14px 14px;
+  padding:12px 16px;font-size:13px;color:var(--text);
+  line-height:1.8;display:inline-block;max-width:90%;
+  border:1px solid rgba(0,200,150,0.15);
+  white-space:pre-line;
+}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{
+  background:linear-gradient(135deg,#0d1f3c,#0a1628);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:28px;padding:40px;
+  width:90%;max-width:420px;
+  transform:scale(0.9) translateY(20px);
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+.overlay.show .modal{transform:scale(1) translateY(0)}
+.modal-icon{font-size:56px;text-align:center;margin-bottom:16px;
+  filter:drop-shadow(0 8px 16px rgba(245,166,35,0.4));}
+.modal h3{text-align:center;font-size:22px;font-weight:900;color:#fff;margin-bottom:6px}
+.modal .modal-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:28px}
+.modal-close{
+  position:absolute;top:16px;left:16px;
+  background:rgba(255,255,255,0.08);border:1px solid var(--border);
+  border-radius:50%;width:34px;height:34px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  font-size:18px;transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.15);color:#fff}
+
+/* PIN INPUT */
+.pin-wrap{display:flex;gap:12px;justify-content:center;margin-bottom:20px;direction:ltr}
+.pin-input{
+  width:56px;height:64px;text-align:center;
+  background:rgba(255,255,255,0.06);
+  border:2px solid rgba(255,255,255,0.15);
+  border-radius:14px;color:#fff;
+  font-family:'Cairo',sans-serif;font-size:24px;font-weight:900;
+  outline:none;transition:all 0.3s;
+}
+.pin-input:focus{border-color:var(--gold);background:rgba(245,166,35,0.1);box-shadow:0 0 0 3px rgba(245,166,35,0.2)}
+.pin-error{
+  text-align:center;color:#ff4d6d;font-size:13px;
+  padding:8px;margin-bottom:12px;
+  background:rgba(255,77,109,0.1);border-radius:10px;display:none;
+}
+
+/* NOTES UPLOAD */
+.upload-zone{
+  border:2px dashed rgba(245,166,35,0.3);
+  border-radius:16px;padding:40px;text-align:center;
+  cursor:pointer;transition:all 0.3s;margin-bottom:16px;
+}
+.upload-zone:hover,.upload-zone.dragover{
+  border-color:var(--gold);background:rgba(245,166,35,0.05);
+}
+.upload-zone .uz-icon{font-size:48px;margin-bottom:12px;opacity:0.7}
+.upload-zone p{color:var(--muted);font-size:14px}
+.upload-zone span{color:var(--gold);font-weight:700}
+
+/* FINANCE */
+.finance-summary{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;
+}
+.fin-card{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:16px;padding:20px;text-align:center;
+}
+.fin-amount{font-size:28px;font-weight:900;color:#fff;margin-bottom:4px}
+.fin-label{font-size:12px;color:var(--muted)}
+
+/* WHATSAPP QUICK */
+.wa-quick-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.wa-quick-btn{
+  background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.2);
+  border-radius:10px;padding:8px 14px;color:#00c896;
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.3s;
+}
+.wa-quick-btn:hover{background:rgba(0,200,150,0.2)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg,#0d1f3c,#0a1628);
+  border:1px solid rgba(245,166,35,0.3);
+  border-radius:14px;padding:14px 24px;
+  color:#fff;font-size:14px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:9999;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* REPORT CARD */
+.report-card{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:20px;padding:24px;margin-bottom:20px;
+}
+.report-student{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.report-avatar{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--royal),var(--azure));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:900;color:#fff;
+}
+.report-name{font-size:18px;font-weight:900;color:#fff}
+.report-grade{font-size:12px;color:var(--muted)}
+.report-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rs-item{text-align:center;padding:12px;background:rgba(255,255,255,0.04);border-radius:12px}
+.rs-val{font-size:20px;font-weight:900;margin-bottom:2px}
+.rs-key{font-size:10px;color:var(--muted)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.2)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{width:220px;min-width:220px}
+  .grades-section{padding:0 16px 60px}
+  .grade-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .top-bar{padding:12px 16px}
+  .form-row{grid-template-columns:1fr}
+  .panel{padding:0 16px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ===== LANDING ===== -->
+<div class="screen" id="landing">
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-seal">🏆</div>
+      <div class="brand-text">
+        <h1 style="background:linear-gradient(135deg,#f5a623,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:20px;font-weight:900">سلسلة الرواد</h1>
+        <p style="color:rgba(255,255,255,0.6)">مستر محمد إسماعيل | 01063502599</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="admin-btn" onclick="openParentLogin()" style="color:#00c896;border-color:rgba(0,200,150,0.3)">
+        <span>👨‍👩‍👦</span> دخول ولي الأمر
+      </button>
+      <button class="admin-btn" onclick="openAdminLogin()">
+        <span>⚙️</span> لوحة المستر
+      </button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">✨ مرحباً بك في المنصة التعليمية</div>
+    <h2 style="font-size:clamp(32px,6vw,64px);line-height:1.1;margin-bottom:16px">سلسلة <em>الرواد</em></h2>
+    <p style="font-size:18px;color:#fff;margin-bottom:8px;font-weight:700">اختار صفك الدراسي وشوف المذكرات</p>
+    <p>📱 اتصال واتساب مباشر مع ولي الأمر | مذكرات حصرية لكل صف</p>
+  </div>
+
+  <div class="grades-section">
+    <div class="section-label">اختار صفك</div>
+
+    <div class="grades-group">
+      <div class="group-title" style="color:#00c896">🏫 المرحلة الابتدائية</div>
+      <div class="grade-grid" id="primaryGrid"></div>
+    </div>
+
+    <div class="grades-group">
+      <div class="group-title" style="color:#7aa4ff">🎓 المرحلة الإعدادية</div>
+      <div class="grade-grid" id="middleGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STUDENT VIEW ===== -->
+<div class="screen hidden" id="studentView">
+  <div class="sv-header">
+    <div class="sv-grade-pill">
+      <div class="g-dot" id="svGradeDot"></div>
+      <div>
+        <div class="sv-title" id="svGradeTitle"></div>
+        <div class="sv-sub" id="svGradeSub"></div>
+      </div>
+    </div>
+    <button class="back-btn" onclick="goLanding()">← الرجوع</button>
+  </div>
+  <div class="notes-container" id="notesContainer"></div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="screen hidden" id="adminPanel">
+  <div class="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo">
+        <div class="sl-icon">🏆</div>
+        <div>
+          <h2>سلسلة الرواد</h2>
+          <p>لوحة التحكم الكاملة</p>
+        </div>
+      </div>
+    </div>
+    <div class="sb-teacher">
+      <div class="teacher-pill">
+        <div class="t-avatar">م</div>
+        <div>
+          <div class="t-name">مستر محمد إسماعيل</div>
+          <div class="t-phone">📞 01063502599</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-section-label">الرئيسية</div>
+      <div class="nav-item active" onclick="showPanel('dashboard',this)">
+        <span class="ni-icon">📊</span> الإحصائيات
+      </div>
+      <div class="nav-section-label">الطلاب</div>
+      <div class="nav-item" onclick="showPanel('students',this)">
+        <span class="ni-icon">👥</span> إدارة الطلاب
+      </div>
+      <div class="nav-item" onclick="showPanel('attendance',this)">
+        <span class="ni-icon">✅</span> الحضور والغياب
+      </div>
+      <div class="nav-item" onclick="showPanel('finance',this)">
+        <span class="ni-icon">💰</span> الحسابات والمصاريف
+      </div>
+      <div class="nav-item" onclick="showPanel('reports',this)">
+        <span class="ni-icon">📈</span> التقارير
+      </div>
+      <div class="nav-section-label">المحتوى</div>
+      <div class="nav-item" onclick="showPanel('notes',this)">
+        <span class="ni-icon">📚</span> المذكرات
+      </div>
+      <div class="nav-item" onclick="showPanel('whatsapp',this)">
+        <span class="ni-icon">💬</span> واتساب أولياء الأمور
+      </div>
+    </div>
+    <div class="sb-footer">
+      <button class="logout-btn" onclick="logout()">🚪 تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- DASHBOARD -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="content-header">
+        <h2>📊 لوحة الإحصائيات</h2>
+        <p>نظرة عامة على المركز التعليمي</p>
+      </div>
+      <div class="stats-row" id="dashStats"></div>
+      <div class="card-section">
+        <h3>📅 آخر العمليات</h3>
+        <table class="data-table">
+          <thead><tr><th>العملية</th><th>الصف</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+          <tbody id="recentActivity"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="panel" id="panel-students">
+      <div class="content-header">
+        <h2>👥 إدارة الطلاب</h2>
+        <p>إضافة وتعديل بيانات الطلاب</p>
+      </div>
+      <div class="card-section">
+        <h3>➕ إضافة طالب جديد</h3>
+        <div class="form-row">
+          <div class="form-group"><label>اسم الطالب</label><input type="text" id="newStudentName" placeholder="الاسم بالكامل"></div>
+          <div class="form-group"><label>الصف الدراسي</label>
+            <select id="newStudentGrade">
+              <option value="">اختار الصف</option>
+              <option value="primary3">الصف الثالث الابتدائي</option>
+              <option value="primary4">الصف الرابع الابتدائي</option>
+              <option value="primary5">الصف الخامس الابتدائي</option>
+              <option value="primary6">الصف السادس الابتدائي</option>
+              <option value="middle1">الصف الأول الإعدادي</option>
+              <option value="middle2">الصف الثاني الإعدادي</option>
+              <option value="middle3">الصف الثالث الإعدادي</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>رقم واتساب ولي الأمر</label><input type="tel" id="newStudentParent" placeholder="01xxxxxxxxx"></div>
+          <div class="form-group"><label>رقم تليفون الطالب (اختياري)</label><input type="tel" id="newStudentPhone" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>رسوم الشهر (جنيه)</label><input type="number" id="newStudentFee" placeholder="0"></div>
+          <div class="form-group"></div>
+        </div>
+        <button class="btn btn-primary" onclick="addStudent()">➕ إضافة الطالب</button>
+      </div>
+      <div class="card-section">
+        <h3>📋 قائمة الطلاب</h3>
+        <div class="form-group" style="margin-bottom:16px">
+          <select id="filterGrade" onchange="renderStudentsTable()">
+            <option value="">كل الصفوف</option>
+            <option value="primary3">الصف الثالث الابتدائي</option>
+            <option value="primary4">الصف الرابع الابتدائي</option>
+            <option value="primary5">الصف الخامس الابتدائي</option>
+            <option value="primary6">الصف السادس الابتدائي</option>
+            <option value="middle1">الصف الأول الإعدادي</option>
+            <option value="middle2">الصف الثاني الإعدادي</option>
+            <option value="middle3">الصف الثالث الإعدادي</option>
+          </select>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>الاسم</th><th>الصف</th><th>ولي الأمر</th><th>الرسوم</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="panel" id="panel-attendance">
+      <div class="content-header">
+        <h2>✅ الحضور والغياب</h2>
+        <p>تسجيل الحضور اليومي للطلاب</p>
+      </div>
+      <div class="card-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الصف</label>
+            <select id="attGrade" onchange="renderAttendance()">
+              <option value="">اختار الصف</option>
+              <option value="primary4">الصف الرابع الابتدائي</option>
+              <option value="primary5">الصف الخامس الابتدائي</option>
+              <option value="primary6">الصف السادس الابتدائي</option>
+              <option value="middle1">الصف الأول الإعدادي</option>
+              <option value="middle2">الصف الثاني الإعدادي</option>
+              <option value="middle3">الصف الثالث الإعدادي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="attDate">
+          </div>
+        </div>
+        <div class="att-grid" id="attGrid"></div>
+        <div style="margin-top:20px;display:flex;gap:12px" id="attSaveRow" style="display:none">
+          <button class="btn btn-primary" onclick="saveAttendance()">💾 حفظ الحضور</button>
+          <button class="btn btn-success" onclick="sendAttendanceWA()">💬 إرسال للواتساب</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="panel" id="panel-finance">
+      <div class="content-header">
+        <h2>💰 الحسابات والمصاريف</h2>
+        <p>متابعة الرسوم الشهرية</p>
+      </div>
+      <div class="finance-summary" id="financeSummary"></div>
+      <div class="card-section">
+        <h3>💳 تسجيل دفعة</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الطالب</label>
+            <select id="payStudent" onchange="updatePayAmount()">
+              <option value="">اختار الطالب</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المبلغ (جنيه)</label>
+            <input type="number" id="payAmount" placeholder="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الشهر</label>
+            <select id="payMonth">
+              <option value="08">أغسطس</option>
+              <option value="09">سبتمبر</option>
+              <option value="10">أكتوبر</option>
+              <option value="11">نوفمبر</option>
+              <option value="12">ديسمبر</option>
+              <option value="01">يناير</option>
+              <option value="02">فبراير</option>
+              <option value="03">مارس</option>
+              <option value="04">أبريل</option>
+              <option value="05">مايو</option>
+              <option value="06">يونيو</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ملاحظة</label>
+            <input type="text" id="payNote" placeholder="اختياري">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="recordPayment()">💰 تسجيل الدفعة</button>
+      </div>
+      <div class="card-section">
+        <h3>📋 سجل المدفوعات</h3>
+        <table class="data-table">
+          <thead><tr><th>الطالب</th><th>الصف</th><th>الشهر</th><th>المبلغ</th><th>الحالة</th><th>حذف</th></tr></thead>
+          <tbody id="paymentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="panel" id="panel-notes">
+      <div class="content-header">
+        <h2>📚 إدارة المذكرات</h2>
+        <p>رفع مذكرات لكل صف تصلهم مباشرة</p>
+      </div>
+      <div class="card-section">
+        <h3>📤 رفع مذكرة جديدة</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>عنوان المذكرة</label>
+            <input type="text" id="noteTitle" placeholder="مثال: مذكرة الفصل الأول - الكسور">
+          </div>
+          <div class="form-group">
+            <label>الصف المستهدف</label>
+            <select id="noteGrade">
+              <option value="">اختار الصف</option>
+              <option value="primary4">الصف الرابع الابتدائي</option>
+              <option value="primary5">الصف الخامس الابتدائي</option>
+              <option value="primary6">الصف السادس الابتدائي</option>
+              <option value="middle1">الصف الأول الإعدادي</option>
+              <option value="middle2">الصف الثاني الإعدادي</option>
+              <option value="middle3">الصف الثالث الإعدادي</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>وصف المذكرة</label>
+          <textarea id="noteDesc" rows="3" placeholder="اكتب وصف للمذكرة..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>رابط المذكرة (Google Drive / أي رابط)</label>
+          <input type="url" id="noteLink" placeholder="https://drive.google.com/...">
+        </div>
+        <button class="btn btn-primary" onclick="addNote()">📤 نشر المذكرة</button>
+      </div>
+      <div class="card-section">
+        <h3>📋 المذكرات المنشورة</h3>
+        <div id="adminNotesList"></div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="panel" id="panel-whatsapp">
+      <div class="content-header">
+        <h2>💬 واتساب أولياء الأمور</h2>
+        <p>تواصل مباشر مع أهل الطلاب</p>
+      </div>
+      <div class="card-section">
+        <h3>📨 رسالة جماعية</h3>
+        <div class="form-group">
+          <label>الصف</label>
+          <select id="waMsgGrade">
+            <option value="all">كل الصفوف</option>
+            <option value="primary4">الصف الرابع الابتدائي</option>
+            <option value="primary5">الصف الخامس الابتدائي</option>
+            <option value="primary6">الصف السادس الابتدائي</option>
+            <option value="middle1">الصف الأول الإعدادي</option>
+            <option value="middle2">الصف الثاني الإعدادي</option>
+            <option value="middle3">الصف الثالث الإعدادي</option>
+          </select>
+        </div>
+        <div class="wa-quick-btns">
+          <button class="wa-quick-btn" onclick="fillWATemplate('absence')">📅 إشعار غياب</button>
+          <button class="wa-quick-btn" onclick="fillWATemplate('payment')">💰 تذكير رسوم</button>
+          <button class="wa-quick-btn" onclick="fillWATemplate('exam')">📝 موعد امتحان</button>
+          <button class="wa-quick-btn" onclick="fillWATemplate('note')">📚 مذكرة جديدة</button>
+          <button class="wa-quick-btn" onclick="fillWATemplate('general')">📢 إعلان عام</button>
+        </div>
+        <div class="form-group">
+          <label>نص الرسالة</label>
+          <textarea id="waMessage" rows="5" placeholder="اكتب الرسالة هنا..."></textarea>
+        </div>
+        <div class="wa-preview" id="waPreview" style="display:none">
+          <div class="wa-header">💬 معاينة الرسالة</div>
+          <div class="wa-bubble" id="waBubble"></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <button class="btn btn-secondary" onclick="previewWA()">👁️ معاينة</button>
+          <button class="btn btn-primary" onclick="sendBulkWA()" style="background:linear-gradient(135deg,#00c896,#059669)">💬 إرسال للكل</button>
+        </div>
+        <div id="waContactsList" style="margin-top:24px"></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="panel" id="panel-reports">
+      <div class="content-header">
+        <h2>📈 تقارير الطلاب</h2>
+        <p>تقرير شامل لكل طالب</p>
+      </div>
+      <div class="form-group" style="max-width:300px;margin-bottom:24px">
+        <select id="reportGrade" onchange="renderReports()">
+          <option value="">اختار الصف</option>
+          <option value="primary4">الصف الرابع الابتدائي</option>
+          <option value="primary5">الصف الخامس الابتدائي</option>
+          <option value="primary6">الصف السادس الابتدائي</option>
+          <option value="middle1">الصف الأول الإعدادي</option>
+          <option value="middle2">الصف الثاني الإعدادي</option>
+          <option value="middle3">الصف الثالث الإعدادي</option>
+        </select>
+      </div>
+      <div id="reportsContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<!-- PARENT LOGIN OVERLAY -->
+<div class="overlay" id="parentLoginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('parentLoginOverlay')">×</button>
+    <div class="modal-icon">👨‍👩‍👦</div>
+    <h3>بوابة ولي الأمر</h3>
+    <div class="modal-sub">أدخل رقم تليفونك المسجل عندنا</div>
+    <div class="form-group">
+      <input type="tel" id="parentPhone" placeholder="01xxxxxxxxx" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:13px 18px;color:#fff;font-family:Cairo,sans-serif;font-size:16px;width:100%;text-align:center;direction:ltr;outline:none" oninput="lookupParent(this.value)">
+    </div>
+    <div id="parentLookupResult" style="margin-bottom:16px"></div>
+    <div class="form-group" id="parentCodeGroup" style="display:none">
+      <label style="color:var(--muted);font-size:12px;font-weight:700;display:block;margin-bottom:8px">كود ولي الأمر</label>
+      <div class="pin-wrap" id="parentPinWrap"></div>
+      <div class="pin-error" id="parentPinError">❌ كود غلط، اتصل بمستر محمد</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="parentLoginBtn" onclick="checkParentPin()">🚀 دخول</button>
+  </div>
+</div>
+
+<!-- PARENT DASHBOARD -->
+<div class="screen hidden" id="parentPanel" style="flex-direction:column;overflow-y:auto;align-items:stretch;background:var(--navy)">
+  <div class="sv-header">
+    <div class="sv-grade-pill">
+      <div class="g-dot primary" style="font-size:20px">👨‍👩‍👦</div>
+      <div>
+        <div class="sv-title" id="parentStudentName">اسم الطالب</div>
+        <div class="sv-sub" id="parentStudentGrade">الصف</div>
+      </div>
+    </div>
+    <button class="back-btn" onclick="showScreen('landing')">← خروج</button>
+  </div>
+  <div style="padding:32px;max-width:900px;margin:0 auto;width:100%">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px" id="parentStats"></div>
+    <div class="card-section">
+      <h3>📅 سجل الحضور والغياب</h3>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:16px">⚠️ هذه البيانات للاطلاع فقط، لا يمكن التعديل</div>
+      <table class="data-table" id="parentAttTable">
+        <thead><tr><th>التاريخ</th><th>الحالة</th></tr></thead>
+        <tbody id="parentAttBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="adminLoginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('adminLoginOverlay')">×</button>
+    <div class="modal-icon">🔐</div>
+    <h3>دخول المستر</h3>
+    <div class="modal-sub">أدخل كود الدخول السري</div>
+    <div class="pin-wrap" id="adminPinWrap"></div>
+    <div class="pin-error" id="adminPinError">❌ كود خاطئ، حاول تاني</div>
+    <button class="btn btn-primary" style="width:100%" onclick="checkAdminPin()">🚀 دخول</button>
+  </div>
+</div>
+
+<div class="overlay" id="gradeLoginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('gradeLoginOverlay')">×</button>
+    <div class="modal-icon" id="gradeModalIcon">📖</div>
+    <h3 id="gradeModalTitle">الصف الأول الابتدائي</h3>
+    <div class="modal-sub">أدخل كلمة السر للدخول</div>
+    <div class="pin-wrap" id="gradePinWrap"></div>
+    <div class="pin-error" id="gradePinError">❌ كلمة السر غلط، اسأل مستر محمد</div>
+    <button class="btn btn-primary" style="width:100%" onclick="checkGradePin()">📖 دخول</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">تم بنجاح</span>
+</div>
+
+<script>
+// ======= DATA =======
+const GRADES = [
+  {id:'primary4',name:'الصف الرابع الابتدائي',short:'رابع ابتدائي',icon:'⭐',type:'primary',pin:'4444'},
+  {id:'primary5',name:'الصف الخامس الابتدائي',short:'خامس ابتدائي',icon:'🚀',type:'primary',pin:'5500'},
+  {id:'primary6',name:'الصف السادس الابتدائي',short:'سادس ابتدائي',icon:'🎯',type:'primary',pin:'6600'},
+  {id:'middle1',name:'الصف الأول الإعدادي',short:'أول إعدادي',icon:'🔥',type:'middle',pin:'5555'},
+  {id:'middle2',name:'الصف الثاني الإعدادي',short:'تاني إعدادي',icon:'⚡',type:'middle',pin:'6666'},
+  {id:'middle3',name:'الصف الثالث الإعدادي',short:'تالت إعدادي',icon:'🏆',type:'middle',pin:'7777'},
+];
+const ADMIN_PIN = '1234';
+
+let db = JSON.parse(localStorage.getItem('rawad_db') || JSON.stringify({
+  students:[],notes:[],attendance:{},payments:[],activity:[]
+}));
+
+let currentGrade = null;
+
+function saveDB(){ localStorage.setItem('rawad_db', JSON.stringify(db)); }
+
+// ======= PARTICLES =======
+(function(){
+  const c = document.getElementById('particles');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const sz = Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*4+2}s;animation-delay:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+})();
+
+// ======= GRADE CARDS =======
+function buildGradeCards(){
+  const pGrid = document.getElementById('primaryGrid');
+  const mGrid = document.getElementById('middleGrid');
+  GRADES.forEach((g,i)=>{
+    const notes = db.notes.filter(n=>n.grade===g.id);
+    const card = document.createElement('div');
+    card.className='grade-card';
+    card.style.animationDelay=(i*0.07)+'s';
+    card.innerHTML=`
+      ${notes.length>0?`<div class="note-indicator">${notes.length}</div>`:`<div class="no-note">📭</div>`}
+      <span class="g-icon">${g.icon}</span>
+      <div class="g-name">${g.short}</div>
+      <div class="g-level ${g.type==='primary'?'primary-badge':'middle-badge'}">${g.type==='primary'?'ابتدائي':'إعدادي'}</div>
+    `;
+    card.onclick=()=>openGradeLogin(g.id);
+    (g.type==='primary'?pGrid:mGrid).appendChild(card);
+  });
+}
+
+// ======= GRADE LOGIN =======
+function openGradeLogin(gradeId){
+  currentGrade = gradeId;
+  const g = GRADES.find(x=>x.id===gradeId);
+  document.getElementById('gradeModalIcon').textContent=g.icon;
+  document.getElementById('gradeModalTitle').textContent=g.name;
+  buildPinInputs('gradePinWrap',4,'gradePinError','checkGradePin');
+  document.getElementById('gradePinError').style.display='none';
+  openOverlay('gradeLoginOverlay');
+}
+
+function checkGradePin(){
+  const pin = getPinValue('gradePinWrap');
+  const g = GRADES.find(x=>x.id===currentGrade);
+  if(pin===g.pin){ closeOverlay('gradeLoginOverlay'); showStudentView(currentGrade); }
+  else {
+    document.getElementById('gradePinError').style.display='block';
+    shakePins('gradePinWrap');
+  }
+}
+
+// ======= STUDENT VIEW =======
+function showStudentView(gradeId){
+  const g = GRADES.find(x=>x.id===gradeId);
+  document.getElementById('svGradeDot').className='g-dot '+(g.type==='primary'?'primary':'middle');
+  document.getElementById('svGradeDot').textContent=g.icon;
+  document.getElementById('svGradeTitle').textContent=g.name;
+  document.getElementById('svGradeSub').textContent='المذكرات المتاحة';
+
+  const notes = db.notes.filter(n=>n.grade===gradeId);
+  const cont = document.getElementById('notesContainer');
+
+  if(notes.length===0){
+    cont.innerHTML=`<div class="notes-empty">
+      <div class="big-icon">📭</div>
+      <h3>مفيش مذكرات دلوقتي</h3>
+      <p style="color:var(--muted)">لما مستر محمد ينزل مذكرة هتظهر هنا فوراً</p>
+    </div>`;
+  } else {
+    cont.innerHTML=`<div class="notes-grid">${notes.map((n,i)=>`
+      <div class="note-card" style="animation-delay:${i*0.1}s">
+        <div class="note-thumb" style="background:linear-gradient(135deg,${noteColors[i%noteColors.length]})">
+          <span style="font-size:52px;z-index:1">${noteIcons[i%noteIcons.length]}</span>
+        </div>
+        <div class="note-body">
+          <div class="note-title">${n.title}</div>
+          <div class="note-desc">${n.desc||'اضغط لتحميل المذكرة'}</div>
+          <div class="note-meta">
+            <span class="note-date">📅 ${n.date}</span>
+            <button class="download-btn" onclick="openNote('${n.link}')">⬇️ تحميل</button>
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  showScreen('studentView');
+}
+
+const noteColors=['#1e3a8a,#2563eb','#059669,#10b981','#7c3aed,#a855f7','#b45309,#f59e0b','#be185d,#ec4899'];
+const noteIcons=['📐','📖','✏️','📝','🔬','🗺️','📊'];
+
+function openNote(link){ if(link) window.open(link,'_blank'); else showToast('⚠️','لا يوجد رابط للمذكرة'); }
+
+function goLanding(){ showScreen('landing'); buildGradeCards2(); }
+
+function buildGradeCards2(){
+  document.getElementById('primaryGrid').innerHTML='';
+  document.getElementById('middleGrid').innerHTML='';
+  buildGradeCards();
+}
+
+// ======= ADMIN =======
+function openAdminLogin(){
+  buildPinInputs('adminPinWrap',4,'adminPinError','checkAdminPin');
+  document.getElementById('adminPinError').style.display='none';
+  openOverlay('adminLoginOverlay');
+}
+
+function checkAdminPin(){
+  const pin = getPinValue('adminPinWrap');
+  if(pin===ADMIN_PIN){ closeOverlay('adminLoginOverlay'); showScreen('adminPanel'); initAdmin(); }
+  else { document.getElementById('adminPinError').style.display='block'; shakePins('adminPinWrap'); }
+}
+
+function logout(){ showScreen('landing'); }
+
+function initAdmin(){
+  renderDashboard();
+  renderStudentsTable();
+  renderFinance();
+  renderAdminNotes();
+  populatePayStudent();
+  document.getElementById('attDate').value=new Date().toISOString().split('T')[0];
+  const cm=('0'+(new Date().getMonth()+1)).slice(-2); const pmSel=document.getElementById('payMonth'); if(pmSel) { Array.from(pmSel.options).forEach(o=>{if(o.value===cm)o.selected=true;}); }
+}
+
+// ======= DASHBOARD =======
+function renderDashboard(){
+  const totalStudents = db.students.length;
+  const totalNotes = db.notes.length;
+  const today = new Date().toISOString().split('T')[0];
+  const todayAtt = db.attendance[today]||{};
+  const presentToday = Object.values(todayAtt).filter(v=>v==='present').length;
+  const paid = db.payments.filter(p=>p.month===new Date().toISOString().slice(0,7)).length;
+
+  document.getElementById('dashStats').innerHTML=`
+    <div class="stat-card blue"><div class="stat-icon">👥</div><div class="stat-val">${totalStudents}</div><div class="stat-label">إجمالي الطلاب</div></div>
+    <div class="stat-card gold"><div class="stat-icon">✅</div><div class="stat-val">${presentToday}</div><div class="stat-label">حاضرين النهارده</div></div>
+    <div class="stat-card green"><div class="stat-icon">💰</div><div class="stat-val">${paid}</div><div class="stat-label">دفعوا الشهر ده</div></div>
+    <div class="stat-card rose"><div class="stat-icon">📚</div><div class="stat-val">${totalNotes}</div><div class="stat-label">مذكرات منشورة</div></div>
+  `;
+
+  document.getElementById('recentActivity').innerHTML = db.activity.slice(-8).reverse().map(a=>`
+    <tr><td>${a.text}</td><td><span class="badge badge-blue">${a.grade||'—'}</span></td><td>${a.date}</td><td><span class="badge badge-green">✅</span></td></tr>
+  `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:30px">لا توجد عمليات بعد</td></tr>';
+}
+
+// ======= STUDENTS =======
+const gradeNames={primary4:'الرابع الابتدائي',primary5:'الخامس الابتدائي',primary6:'السادس الابتدائي',middle1:'الأول الإعدادي',middle2:'الثاني الإعدادي',middle3:'الثالث الإعدادي'};
+
+function addStudent(){
+  const name=document.getElementById('newStudentName').value.trim();
+  const grade=document.getElementById('newStudentGrade').value;
+  const parent=document.getElementById('newStudentParent').value.trim();
+  const fee=document.getElementById('newStudentFee').value||0;
+  if(!name||!grade){ showToast('⚠️','ادخل الاسم والصف'); return; }
+  const parentCode = String(Math.floor(1000+Math.random()*9000));
+  const studentPhone = document.getElementById('newStudentPhone').value.trim();
+  db.students.push({id:Date.now(),name,grade,parent,studentPhone,fee:+fee,date:new Date().toLocaleDateString('ar-EG'),parentCode});
+  db.activity.push({text:`إضافة طالب: ${name}`,grade:gradeNames[grade],date:new Date().toLocaleDateString('ar-EG')});
+  saveDB();
+  document.getElementById('newStudentName').value='';
+  document.getElementById('newStudentParent').value='';
+  document.getElementById('newStudentPhone').value='';
+  document.getElementById('newStudentFee').value='';
+  renderStudentsTable();
+  populatePayStudent();
+  renderDashboard();
+  showToast('✅',`تم إضافة ${name}`);
+}
+
+function removeStudent(id){
+  if(!confirm('مسح الطالب؟')) return;
+  db.students=db.students.filter(s=>s.id!==id);
+  saveDB();
+  renderStudentsTable();
+  renderDashboard();
+  showToast('🗑️','تم مسح الطالب');
+}
+
+function renderStudentsTable(){
+  const filter=document.getElementById('filterGrade')?.value||'';
+  const students=filter?db.students.filter(s=>s.grade===filter):db.students;
+  document.getElementById('studentsBody').innerHTML=students.map(s=>`
+    <tr>
+      <td><strong style="color:#fff">${s.name}</strong></td>
+      <td><span class="badge badge-blue">${gradeNames[s.grade]||s.grade}</span></td>
+      <td>
+        ${s.parent?`<div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:11px;color:var(--muted)">ولي الأمر:</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <a href="https://wa.me/2${s.parent}" target="_blank" style="color:#00c896;text-decoration:none;font-size:13px">📱 ${s.parent}</a>
+            <button onclick="copyNum('${s.parent}')" title="نسخ" style="background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.2);border-radius:6px;padding:2px 7px;color:#00c896;cursor:pointer;font-size:11px">نسخ</button>
+          </div>
+          ${s.studentPhone?`<span style="font-size:11px;color:var(--muted)">الطالب:</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <a href="https://wa.me/2${s.studentPhone}" target="_blank" style="color:#7aa4ff;text-decoration:none;font-size:13px">📱 ${s.studentPhone}</a>
+            <button onclick="copyNum('${s.studentPhone}')" title="نسخ" style="background:rgba(41,82,196,0.15);border:1px solid rgba(41,82,196,0.3);border-radius:6px;padding:2px 7px;color:#7aa4ff;cursor:pointer;font-size:11px">نسخ</button>
+          </div>`:''}
+        </div>`:'—'}
+      </td>
+      <td style="color:var(--gold);font-weight:700">${s.fee} ج</td>
+      <td><span class="badge badge-gold" title="كود ولي الأمر">🔑 ${s.parentCode||'—'}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeStudent(${s.id})">🗑️</button></td>
+    </tr>
+  `).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">لا يوجد طلاب</td></tr>';
+}
+
+// ======= ATTENDANCE =======
+let attState={};
+
+function renderAttendance(){
+  const grade=document.getElementById('attGrade').value;
+  const date=document.getElementById('attDate').value;
+  const grid=document.getElementById('attGrid');
+  if(!grade){ grid.innerHTML=''; return; }
+  const students=db.students.filter(s=>s.grade===grade);
+  if(!students.length){ grid.innerHTML='<p style="color:var(--muted);padding:20px">لا يوجد طلاب في هذا الصف</p>'; return; }
+  const saved=(db.attendance[date]||{});
+  attState={};
+  students.forEach(s=>{ attState[s.id]=saved[s.id]||null; });
+  renderAttCards(students);
+  document.getElementById('attSaveRow').style.display='flex';
+}
+
+function renderAttCards(students){
+  document.getElementById('attGrid').innerHTML=students.map(s=>`
+    <div class="att-card">
+      <div class="att-avatar">${s.name[0]}</div>
+      <div style="flex:1">
+        <div class="att-name">${s.name}</div>
+        <div class="att-toggle">
+          <button class="att-btn present ${attState[s.id]==='present'?'selected-p':''}" onclick="setAtt(${s.id},'present',this)">✅ حاضر</button>
+          <button class="att-btn absent ${attState[s.id]==='absent'?'selected-a':''}" onclick="setAtt(${s.id},'absent',this)">❌ غايب</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setAtt(id,status,btn){
+  attState[id]=status;
+  const card=btn.closest('.att-card');
+  card.querySelectorAll('.att-btn').forEach(b=>{
+    b.classList.remove('selected-p','selected-a');
+  });
+  btn.classList.add(status==='present'?'selected-p':'selected-a');
+}
+
+function saveAttendance(){
+  const date=document.getElementById('attDate').value;
+  if(!db.attendance[date]) db.attendance[date]={};
+  Object.assign(db.attendance[date],attState);
+  saveDB();
+  db.activity.push({text:'تسجيل حضور',grade:gradeNames[document.getElementById('attGrade').value],date});
+  saveDB();
+  renderDashboard();
+  showToast('✅','تم حفظ الحضور');
+}
+
+function sendAttendanceWA(){
+  const grade=document.getElementById('attGrade').value;
+  const date=document.getElementById('attDate').value;
+  const absent=db.students.filter(s=>s.grade===grade&&attState[s.id]==='absent'&&s.parent);
+  if(!absent.length){ showToast('ℹ️','لا يوجد غياب أو لا توجد أرقام'); return; }
+  absent.forEach(s=>{
+    const msg=encodeURIComponent(`📚 سلسلة الرواد - مستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\nولي أمر الطالب/ ${s.name}\n\nنُعلمكم بأن ابنكم *غائب* اليوم ${date}\n\nللاستفسار: 01063502599\n\nشكراً لتعاونكم 🌟`);
+    window.open(`https://wa.me/2${s.parent}?text=${msg}`,'_blank');
+  });
+  showToast('💬','تم فتح واتساب الغائبين');
+}
+
+// ======= FINANCE =======
+function populatePayStudent(){
+  const sel=document.getElementById('payStudent');
+  if(!sel) return;
+  sel.innerHTML='<option value="">اختار الطالب</option>'+
+    db.students.map(s=>`<option value="${s.id}" data-fee="${s.fee}">${s.name} (${gradeNames[s.grade]})</option>`).join('');
+}
+
+function updatePayAmount(){
+  const sel=document.getElementById('payStudent');
+  const opt=sel.options[sel.selectedIndex];
+  if(opt&&opt.dataset.fee) document.getElementById('payAmount').value=opt.dataset.fee;
+}
+
+function recordPayment(){
+  const sid=document.getElementById('payStudent').value;
+  const amount=document.getElementById('payAmount').value;
+  const monthVal=document.getElementById('payMonth').value;
+  const month=monthNames[monthVal]||monthVal;
+  const note=document.getElementById('payNote').value;
+  if(!sid||!amount){ showToast('⚠️','اختار الطالب والمبلغ'); return; }
+  const student=db.students.find(s=>s.id==sid);
+  db.payments.push({id:Date.now(),studentId:sid,studentName:student.name,grade:student.grade,amount:+amount,month,note,date:new Date().toLocaleDateString('ar-EG')});
+  db.activity.push({text:`دفعة ${amount} ج - ${student.name}`,grade:gradeNames[student.grade],date:new Date().toLocaleDateString('ar-EG')});
+  saveDB();
+  renderFinance();
+  renderDashboard();
+  showToast('💰',`تم تسجيل ${amount} جنيه`);
+}
+
+function deletePayment(id){
+  if(!confirm('إلغاء هذه الدفعة؟')) return;
+  db.payments = db.payments.filter(p=>p.id!==id);
+  saveDB();
+  renderFinance();
+  renderDashboard();
+  showToast('🗑️','تم إلغاء الدفعة');
+}
+
+function renderFinance(){
+  const total=db.payments.reduce((a,p)=>a+p.amount,0);
+  const curMonth=('0'+(new Date().getMonth()+1)).slice(-2);
+  const month=monthNames[curMonth]||curMonth;
+  const monthTotal=db.payments.filter(p=>p.month===month).reduce((a,p)=>a+p.amount,0);
+  const unpaid=db.students.filter(s=>!db.payments.some(p=>p.studentId==s.id&&p.month===month));
+
+  document.getElementById('financeSummary').innerHTML=`
+    <div class="fin-card"><div class="fin-amount" style="color:var(--gold)">${total.toLocaleString()} ج</div><div class="fin-label">إجمالي المحصّل</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:#00c896">${monthTotal.toLocaleString()} ج</div><div class="fin-label">الشهر الحالي</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:#ff4d6d">${unpaid.length}</div><div class="fin-label">لم يدفعوا بعد</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:#7aa4ff">${db.payments.length}</div><div class="fin-label">إجمالي الدفعات</div></div>
+  `;
+
+  document.getElementById('paymentsBody').innerHTML=db.payments.slice().reverse().map(p=>`
+    <tr>
+      <td><strong style="color:#fff">${p.studentName}</strong></td>
+      <td><span class="badge badge-blue">${gradeNames[p.grade]}</span></td>
+      <td>${p.month}</td>
+      <td style="color:var(--gold);font-weight:700">${p.amount} ج</td>
+      <td><span class="badge badge-green">✅ مدفوع</span></td>
+      <td><button onclick="deletePayment(${p.id})" style="background:rgba(255,77,109,0.15);border:1px solid rgba(255,77,109,0.3);border-radius:8px;padding:6px 12px;color:#ff4d6d;cursor:pointer;font-family:Cairo,sans-serif;font-size:12px;font-weight:700">🗑️ حذف</button></td>
+    </tr>
+  `).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">لا توجد دفعات</td></tr>';
+}
+
+// ======= NOTES ADMIN =======
+function addNote(){
+  const title=document.getElementById('noteTitle').value.trim();
+  const grade=document.getElementById('noteGrade').value;
+  const desc=document.getElementById('noteDesc').value.trim();
+  const link=document.getElementById('noteLink').value.trim();
+  if(!title||!grade){ showToast('⚠️','ادخل العنوان والصف'); return; }
+  db.notes.push({id:Date.now(),title,grade,desc,link,date:new Date().toLocaleDateString('ar-EG')});
+  db.activity.push({text:`مذكرة جديدة: ${title}`,grade:gradeNames[grade],date:new Date().toLocaleDateString('ar-EG')});
+  saveDB();
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteDesc').value='';
+  document.getElementById('noteLink').value='';
+  renderAdminNotes();
+  renderDashboard();
+  showToast('📚',`تم نشر: ${title}`);
+}
+
+function deleteNote(id){
+  db.notes=db.notes.filter(n=>n.id!==id);
+  saveDB();
+  renderAdminNotes();
+  renderDashboard();
+  showToast('🗑️','تم مسح المذكرة');
+}
+
+function renderAdminNotes(){
+  const el=document.getElementById('adminNotesList');
+  if(!db.notes.length){ el.innerHTML='<p style="color:var(--muted);padding:20px;text-align:center">لا توجد مذكرات منشورة بعد</p>'; return; }
+  el.innerHTML=`<table class="data-table"><thead><tr><th>العنوان</th><th>الصف</th><th>التاريخ</th><th>الرابط</th><th>حذف</th></tr></thead><tbody>
+  ${db.notes.map(n=>`<tr>
+    <td><strong style="color:#fff">${n.title}</strong></td>
+    <td><span class="badge badge-blue">${gradeNames[n.grade]}</span></td>
+    <td>${n.date}</td>
+    <td>${n.link?`<a href="${n.link}" target="_blank" style="color:#00c896">🔗 فتح</a>`:'—'}</td>
+    <td><button class="btn btn-danger btn-sm" onclick="deleteNote(${n.id})">🗑️</button></td>
+  </tr>`).join('')}
+  </tbody></table>`;
+}
+
+// ======= WHATSAPP =======
+const waTemplates={
+  absence:`📚 *سلسلة الرواد*\nمستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\n\nنُعلمكم بأن ابنكم/ابنتكم *غائب* اليوم.\n\nللاستفسار: 📞 01063502599`,
+  payment:`📚 *سلسلة الرواد*\nمستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\n\nنُذكّركم بسداد رسوم الشهر الحالي في أقرب وقت.\n\nللاستفسار: 📞 01063502599`,
+  exam:`📚 *سلسلة الرواد*\nمستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\n\n📝 تنبيه: موعد الامتحان قريب، يرجى المذاكرة الجيدة.\n\nللاستفسار: 📞 01063502599`,
+  note:`📚 *سلسلة الرواد*\nمستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\n\n📖 تم رفع مذكرة جديدة على الموقع، يرجى تحميلها.\n\nللاستفسار: 📞 01063502599`,
+  general:`📚 *سلسلة الرواد*\nمستر محمد إسماعيل\n\nالسلام عليكم ورحمة الله\n\n📢 إعلان هام: `,
+};
+
+function fillWATemplate(type){
+  document.getElementById('waMessage').value=waTemplates[type];
+  previewWA();
+}
+
+function previewWA(){
+  const msg=document.getElementById('waMessage').value;
+  if(!msg) return;
+  document.getElementById('waPreview').style.display='block';
+  document.getElementById('waBubble').textContent=msg;
+}
+
+function sendBulkWA(){
+  const grade=document.getElementById('waMsgGrade').value;
+  const msg=document.getElementById('waMessage').value;
+  if(!msg){ showToast('⚠️','اكتب الرسالة الأول'); return; }
+  const targets=grade==='all'?db.students:db.students.filter(s=>s.grade===grade);
+  const withPhone=targets.filter(s=>s.parent);
+  if(!withPhone.length){ showToast('⚠️','لا توجد أرقام مسجلة'); return; }
+
+  document.getElementById('waContactsList').innerHTML=`
+    <h3 style="font-size:15px;font-weight:700;color:#fff;margin-bottom:12px">📱 إرسال لـ ${withPhone.length} ولي أمر</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${withPhone.map(s=>`
+        <button class="wa-quick-btn" onclick="sendSingleWA('${s.parent}','${msg.replace(/'/g,"\\'")}')">
+          💬 ${s.name}
+        </button>
+      `).join('')}
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn btn-primary" style="background:linear-gradient(135deg,#00c896,#059669)" onclick="sendAllWA()">
+        💬 إرسال للكل مرة واحدة
+      </button>
+    </div>
+  `;
+  window._waTargets=withPhone;
+  window._waMsg=msg;
+}
+
+function sendSingleWA(phone,msg){
+  window.open(`https://wa.me/2${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function sendAllWA(){
+  if(!window._waTargets) return;
+  window._waTargets.forEach((s,i)=>{
+    setTimeout(()=>{
+      window.open(`https://wa.me/2${s.parent}?text=${encodeURIComponent(window._waMsg)}`,'_blank');
+    },i*500);
+  });
+  showToast('💬','جاري الإرسال...');
+}
+
+// ======= REPORTS =======
+function renderReports(){
+  const grade=document.getElementById('reportGrade').value;
+  const cont=document.getElementById('reportsContainer');
+  if(!grade){ cont.innerHTML=''; return; }
+  const students=db.students.filter(s=>s.grade===grade);
+  if(!students.length){ cont.innerHTML='<p style="color:var(--muted);padding:20px">لا يوجد طلاب</p>'; return; }
+
+  cont.innerHTML=students.map(s=>{
+    const attDays=Object.values(db.attendance).filter(d=>d[s.id]).length;
+    const present=Object.values(db.attendance).filter(d=>d[s.id]==='present').length;
+    const absent=attDays-present;
+    const paid=db.payments.filter(p=>p.studentId==s.id).reduce((a,p)=>a+p.amount,0);
+    const attPct=attDays>0?Math.round(present/attDays*100):0;
+    return `<div class="report-card">
+      <div class="report-student">
+        <div class="report-avatar">${s.name[0]}</div>
+        <div>
+          <div class="report-name">${s.name}</div>
+          <div class="report-grade">${gradeNames[s.grade]||s.grade}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">${s.parent?'👨‍👩‍👦 ولي الأمر: '+s.parent:''} ${s.studentPhone?'| 🧑 الطالب: '+s.studentPhone:''}</div>
+        </div>
+        ${s.parent?`<button class="btn btn-success btn-sm" style="margin-right:auto" onclick="sendSingleWA('${s.parent}','تقرير الطالب: ${s.name}\\nالحضور: ${present} يوم\\nالغياب: ${absent} يوم\\nالمدفوع: ${paid} ج')">💬 واتساب</button>`:''}
+      </div>
+      <div class="report-stats">
+        <div class="rs-item"><div class="rs-val" style="color:#00c896">${present}</div><div class="rs-key">حضور</div></div>
+        <div class="rs-item"><div class="rs-val" style="color:#ff4d6d">${absent}</div><div class="rs-key">غياب</div></div>
+        <div class="rs-item"><div class="rs-val" style="color:var(--gold)">${attPct}%</div><div class="rs-key">نسبة الحضور</div></div>
+        <div class="rs-item"><div class="rs-val" style="color:#7aa4ff">${paid}</div><div class="rs-key">المدفوع (ج)</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ======= COPY NUMBER =======
+function copyNum(num){
+  navigator.clipboard.writeText(num).then(()=>{
+    showToast('📋', 'تم نسخ الرقم: ' + num);
+  }).catch(()=>{
+    // fallback
+    const ta=document.createElement('textarea');
+    ta.value=num; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('📋', 'تم نسخ الرقم: ' + num);
+  });
+}
+
+// ======= PARENT LOGIN =======
+let currentParentStudent = null;
+const monthNames = {
+  '08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر',
+  '12':'ديسمبر','01':'يناير','02':'فبراير','03':'مارس',
+  '04':'أبريل','05':'مايو','06':'يونيو'
+};
+
+function openParentLogin(){
+  document.getElementById('parentPhone').value='';
+  document.getElementById('parentLookupResult').innerHTML='';
+  document.getElementById('parentCodeGroup').style.display='none';
+  document.getElementById('parentPinError').style.display='none';
+  openOverlay('parentLoginOverlay');
+}
+
+function lookupParent(phone){
+  const res = document.getElementById('parentLookupResult');
+  const codeGroup = document.getElementById('parentCodeGroup');
+  if(phone.length < 11){ res.innerHTML=''; codeGroup.style.display='none'; return; }
+  const student = db.students.find(s=>s.parent===phone);
+  if(student){
+    res.innerHTML=`<div style="background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.3);border-radius:12px;padding:12px;text-align:center">
+      <div style="font-size:20px;margin-bottom:4px">✅</div>
+      <div style="color:#00c896;font-weight:700;font-size:15px">${student.name}</div>
+      <div style="color:var(--muted);font-size:12px">${gradeNames[student.grade]||student.grade}</div>
+    </div>`;
+    codeGroup.style.display='block';
+    buildPinInputs('parentPinWrap',4,'parentPinError','checkParentPin');
+    currentParentStudent = student;
+  } else if(phone.length>=11){
+    res.innerHTML=`<div style="background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.3);border-radius:12px;padding:12px;text-align:center;color:#ff4d6d;font-size:13px">❌ الرقم ده مش مسجل، اتصل بمستر محمد</div>`;
+    codeGroup.style.display='none';
+  }
+}
+
+function checkParentPin(){
+  if(!currentParentStudent){ showToast('⚠️','ادخل رقم التليفون الأول'); return; }
+  const pin = getPinValue('parentPinWrap');
+  if(!currentParentStudent.parentCode){
+    document.getElementById('parentPinError').textContent='❌ لم يتم إنشاء كود بعد، اسأل مستر محمد';
+    document.getElementById('parentPinError').style.display='block';
+    return;
+  }
+  if(pin === currentParentStudent.parentCode){
+    closeOverlay('parentLoginOverlay');
+    showParentDashboard(currentParentStudent);
+  } else {
+    document.getElementById('parentPinError').style.display='block';
+    shakePins('parentPinWrap');
+  }
+}
+
+function showParentDashboard(student){
+  document.getElementById('parentStudentName').textContent=student.name;
+  document.getElementById('parentStudentGrade').textContent=gradeNames[student.grade]||student.grade;
+  
+  // Stats
+  const attDays=Object.values(db.attendance).filter(d=>d[student.id]).length;
+  const present=Object.values(db.attendance).filter(d=>d[student.id]==='present').length;
+  const absent=attDays-present;
+  const attPct=attDays>0?Math.round(present/attDays*100):0;
+  const paid=db.payments.filter(p=>p.studentId==student.id).reduce((a,p)=>a+p.amount,0);
+  
+  document.getElementById('parentStats').innerHTML=`
+    <div class="fin-card"><div class="fin-amount" style="color:#00c896">${present}</div><div class="fin-label">✅ أيام حضور</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:#ff4d6d">${absent}</div><div class="fin-label">❌ أيام غياب</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:var(--gold)">${attPct}%</div><div class="fin-label">📊 نسبة الحضور</div></div>
+    <div class="fin-card"><div class="fin-amount" style="color:#7aa4ff">${paid} ج</div><div class="fin-label">💰 إجمالي المدفوع</div></div>
+  `;
+
+  // Attendance table
+  const rows=[];
+  Object.entries(db.attendance).sort((a,b)=>b[0].localeCompare(a[0])).forEach(([date,rec])=>{
+    if(rec[student.id]){
+      const status=rec[student.id]==='present';
+      rows.push(`<tr><td>${date}</td><td><span class="badge ${status?'badge-green':'badge-red'}">${status?'✅ حاضر':'❌ غائب'}</span></td></tr>`);
+    }
+  });
+  document.getElementById('parentAttBody').innerHTML=rows.join('')||'<tr><td colspan="2" style="text-align:center;color:var(--muted);padding:30px">لا يوجد سجل بعد</td></tr>';
+
+  showScreen('parentPanel');
+}
+
+// ======= HELPERS =======
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function openOverlay(id){ document.getElementById(id).classList.add('show'); }
+function closeOverlay(id){ document.getElementById(id).classList.remove('show'); }
+
+function showPanel(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+  if(id==='reports') renderReports();
+  if(id==='finance') renderFinance();
+  if(id==='notes') renderAdminNotes();
+  if(id==='students') renderStudentsTable();
+}
+
+function buildPinInputs(wrapperId,count,errorId,onEnter){
+  const wrap=document.getElementById(wrapperId);
+  wrap.innerHTML='';
+  for(let i=0;i<count;i++){
+    const inp=document.createElement('input');
+    inp.type='password';inp.maxLength=1;inp.className='pin-input';inp.inputMode='numeric';
+    inp.addEventListener('input',e=>{
+      if(e.target.value&&i<count-1) wrap.children[i+1].focus();
+      if(i===count-1&&e.target.value) window[onEnter]();
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&!e.target.value&&i>0) wrap.children[i-1].focus();
+    });
+    wrap.appendChild(inp);
+  }
+  setTimeout(()=>wrap.children[0]?.focus(),100);
+}
+
+function getPinValue(wrapperId){
+  return Array.from(document.getElementById(wrapperId).children).map(i=>i.value).join('');
+}
+
+function shakePins(wrapperId){
+  const wrap=document.getElementById(wrapperId);
+  wrap.style.animation='shake 0.4s ease';
+  setTimeout(()=>wrap.style.animation='',400);
+  Array.from(wrap.children).forEach(i=>i.value='');
+  wrap.children[0]?.focus();
+}
+
+function showToast(icon,msg){
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// SHAKE ANIMATION
+const shakeStyle=document.createElement('style');
+shakeStyle.textContent='@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}';
+document.head.appendChild(shakeStyle);
+
+// INIT
+buildGradeCards();
+</script>
+</body>
+</html>
